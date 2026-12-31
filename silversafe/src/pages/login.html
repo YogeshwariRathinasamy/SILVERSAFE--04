@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/auth.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-card" role="main">
+    <div class="auth-header">
+      <img
+        src="../../public/icons/silversafe-logo.svg"
+        alt="SilverSafe logo"
+        class="auth-logo"
+      />
+      <h1>Sign In to SilverSafe</h1>
+      <p>Choose your role and enter your details to continue.</p>
+    </div>
+
+    <div class="role-toggle" role="group" aria-label="Account role">
+      <button type="button" class="role-btn active" data-role="Senior">Senior</button>
+      <button type="button" class="role-btn" data-role="Caregiver">Caregiver</button>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="identifier">Email or Phone Number</label>
+        <input
+          type="text"
+          id="identifier"
+          name="identifier"
+          class="form-control"
+          placeholder="e.g. name@example.com"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Enter your password"
+          required
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="remember" name="remember" />
+          <span>Remember me</span>
+        </label>
+        <a href="#forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+    </form>
+
+    <div id="auth-feedback" class="auth-feedback" role="status" aria-live="polite"></div>
+
+    <div class="auth-footer-links">
+      <p><a href="welcome.html">&larr; Back to Welcome</a></p>
+    </div>
+  </main>
+
+  <script>
+    const roleButtons = document.querySelectorAll('.role-btn');
+    let selectedRole = 'Senior';
+
+    roleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        roleButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedRole = btn.dataset.role;
+      });
+    });
+
+    const form = document.getElementById('login-form');
+    const feedback = document.getElementById('auth-feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('identifier').value.trim();
+      const pw = document.getElementById('password').value.trim();
+      if (!id || !pw) {
+        feedback.textContent = 'Please enter both your email/phone and password.';
+        feedback.classList.add('show');
+        return;
+      }
+      feedback.textContent = `Signed in as ${selectedRole} (${id}). Redirecting...`;
+      feedback.classList.add('show');
+      setTimeout(() => {
+        window.location.href = '../../index.html';
+      }, 900);
+    });
+  </script>
+</body>
+</html>
