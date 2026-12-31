@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/home.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="dash-sidebar" aria-label="Dashboard navigation">
+      <a href="dashboard.html" class="brand">
+        <img src="../../public/icons/silversafe-logo.svg" alt="SilverSafe logo" class="brand-logo" />
+        <span>SilverSafe</span>
+      </a>
+
+      <ul class="dash-sidebar-nav">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="#activity">Recent Activity</a></li>
+        <li><a href="#sos-panel">Emergency SOS</a></li>
+        <li><a href="welcome.html">Welcome Page</a></li>
+        <li><a href="login.html">Sign Out</a></li>
+      </ul>
+    </aside>
+
+    <main class="dash-content">
+      <header class="dash-topbar">
+        <div>
+          <h1>Main Dashboard</h1>
+          <p>Daily safety overview, check-ins, and reminders at a glance.</p>
+        </div>
+        <button type="button" id="dash-sos-btn" class="home-sos-btn">SOS Alert</button>
+      </header>
+
+      <section class="stats-grid" aria-label="Summary statistics">
+        <article class="stat-card">
+          <div class="stat-label">Safety Status</div>
+          <div class="stat-value ok">All Safe</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Check-In Streak</div>
+          <div class="stat-value">12 Days</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Medications Today</div>
+          <div class="stat-value">2 / 3</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Trusted Contacts</div>
+          <div class="stat-value">4 Active</div>
+        </article>
+      </section>
+
+      <section class="dash-panels">
+        <article class="dash-card" id="activity">
+          <h2>Recent Activity</h2>
+          <ul class="activity-list">
+            <li>
+              <span>Morning check-in completed</span>
+              <span class="activity-time">07:45 AM</span>
+            </li>
+            <li>
+              <span>Blood Pressure Tablet marked taken</span>
+              <span class="activity-time">08:05 AM</span>
+            </li>
+            <li>
+              <span>Vitamin D Supplement reminder sent</span>
+              <span class="activity-time">01:00 PM</span>
+            </li>
+            <li>
+              <span>Caregiver viewed daily status</span>
+              <span class="activity-time">02:15 PM</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="dash-card" id="sos-panel">
+          <h2>Quick Emergency Panel</h2>
+          <p style="color: var(--ss-text-muted); margin-bottom: 1rem;">
+            Press SOS anytime you need immediate help from your family or emergency services.
+          </p>
+          <button type="button" id="dash-checkin-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 0.75rem;">
+            Send Safety Check-In
+          </button>
+          <div id="dash-feedback" class="checkin-status" role="status" aria-live="polite"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const feedback = document.getElementById('dash-feedback');
+    document.getElementById('dash-checkin-btn').addEventListener('click', () => {
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      feedback.textContent = `Safety check-in sent at ${time}.`;
+    });
+    document.getElementById('dash-sos-btn').addEventListener('click', () => {
+      feedback.textContent = 'SOS alert preview triggered. Caregivers would be notified right away.';
+    });
+  </script>
+</body>
+</html>
