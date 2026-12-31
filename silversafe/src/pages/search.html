@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/auth.css" />
+  <link rel="stylesheet" href="../styles/home.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../public/icons/silversafe-logo.svg" alt="SilverSafe logo" class="brand-logo" />
+        <span>SilverSafe</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="search.html">Search</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 780px;">
+      <div class="section-header" style="text-align: left;">
+        <h2>Search SilverSafe</h2>
+        <p>Quickly find helplines, legal rights, safety tips, or app pages.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="search-input">What are you looking for?</label>
+        <input
+          type="search"
+          id="search-input"
+          class="form-control"
+          placeholder="Try '108', 'OTP', 'rights', 'women', or 'dashboard'..."
+          autocomplete="off"
+        />
+      </div>
+
+      <ul id="search-results" class="simple-list" aria-live="polite"></ul>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 SilverSafe &mdash; <a href="../../index.html" style="color: #ffffff; text-decoration: underline;">Back to Home</a></p>
+  </footer>
+
+  <script src="../utils/search.js"></script>
+  <script>
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+
+    function renderResults(items) {
+      resultsEl.innerHTML = '';
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No matching topics found. Try another keyword.';
+        resultsEl.appendChild(li);
+        return;
+      }
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div>
+            <strong>${item.title}</strong>
+            <div style="font-size: 0.85rem; color: var(--ss-text-muted);">${item.category}</div>
+          </div>
+          <a href="${item.url}" class="contact-call">Open &rarr;</a>
+        `;
+        resultsEl.appendChild(li);
+      });
+    }
+
+    renderResults(filterSearchItems(''));
+    input.addEventListener('input', (e) => renderResults(filterSearchItems(e.target.value)));
+  </script>
+</body>
+</html>
