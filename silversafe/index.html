@@ -3,25 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SilverSafe - Senior Safety & Care</title>
-  <link rel="stylesheet" href="src/style.css" />
+  <title>SilverSafe — Senior Safety &amp; Care</title>
+  <link rel="stylesheet" href="src/styles/theme.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
 </head>
 <body>
-  <header class="app-header">
-    <h1>SilverSafe</h1>
-    <p class="tagline">Simple, reliable safety &amp; care companion</p>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">S</span>
+        <span>SilverSafe</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#care">Caregiver</a></li>
+      </ul>
+    </div>
   </header>
 
-  <main id="app" class="app-main">
-    <section class="welcome-card">
-      <h2>Welcome to SilverSafe</h2>
-      <p>Your new SilverSafe project is ready. Features and modules will be built here.</p>
-      <div id="status-badge" class="status-badge">System Ready</div>
+  <main id="app">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div id="status-badge" class="status-badge">
+            <span class="status-dot"></span>
+            <span>SilverSafe Ready</span>
+          </div>
+          <h1>Calm, Reliable Safety for Every Day</h1>
+          <p>
+            Designed with clarity and comfort in mind. SilverSafe keeps seniors
+            connected to family, daily check-ins, medication reminders, and
+            one-tap emergency assistance.
+          </p>
+          <div class="hero-actions">
+            <a href="#features" class="btn btn-primary">Explore Features</a>
+            <a href="#safety" class="btn btn-outline">Emergency Guide</a>
+          </div>
+        </div>
+
+        <div class="sos-card" id="safety">
+          <button type="button" class="sos-button" aria-label="Emergency SOS">
+            SOS
+          </button>
+          <h3>One-Tap Emergency</h3>
+          <p>Instant alert to trusted family contacts and emergency services.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Peace of Mind</h2>
+          <p>Simple tools with large, accessible controls for everyday confidence.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#10003;</div>
+            <h3>Daily Check-In</h3>
+            <p>A friendly one-tap morning check-in lets family know everything is going well.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128138;</div>
+            <h3>Medication Reminders</h3>
+            <p>Gentle, timely reminders to help stay on track with daily prescriptions.</p>
+          </article>
+
+          <article class="feature-card" id="care">
+            <div class="feature-icon" aria-hidden="true">&#128222;</div>
+            <h3>Trusted Contacts</h3>
+            <p>Quick access to family members, doctors, and local emergency numbers.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128205;</div>
+            <h3>Location Sharing</h3>
+            <p>Optional live location updates shared safely with approved caregivers.</p>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="app-footer">
-    <p>&copy; 2026 SilverSafe</p>
+    <p>&copy; 2026 SilverSafe &mdash; Designed for Senior Safety &amp; Care</p>
   </footer>
 
   <script src="src/app.js"></script>
