@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Bookmarks — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/auth.css" />
+  <link rel="stylesheet" href="../styles/home.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../public/icons/silversafe-logo.svg" alt="SilverSafe logo" class="brand-logo" />
+        <span>SilverSafe</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+        <li><a href="bookmarks.html">Bookmarks</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 780px;">
+      <div class="section-header" style="text-align: left;">
+        <h2>Saved Bookmarks</h2>
+        <p>Save your important helplines, complaint guides, or personal notes for quick access.</p>
+      </div>
+
+      <article class="dash-card" style="margin-bottom: 1.5rem;">
+        <h2>Add &amp; Save a New Bookmark</h2>
+        <form id="save-bookmark-form">
+          <div class="form-group">
+            <label for="bm-title">Title</label>
+            <input type="text" id="bm-title" class="form-control" placeholder="e.g. Local Police Station Number" required />
+          </div>
+          <div class="form-group">
+            <label for="bm-note">Note or Reference (Optional)</label>
+            <input type="text" id="bm-note" class="form-control" placeholder="e.g. 100 or nearest station address" />
+          </div>
+          <button type="submit" class="btn btn-primary">Save to Bookmarks</button>
+        </form>
+        <div id="bm-feedback" class="checkin-status" role="status" aria-live="polite"></div>
+      </article>
+
+      <article class="dash-card">
+        <h2>Your Saved Items</h2>
+        <ul id="bm-list" class="simple-list"></ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 SilverSafe &mdash; <a href="../../index.html" style="color: #ffffff; text-decoration: underline;">Back to Home</a></p>
+  </footer>
+
+  <script src="../utils/bookmarks.js"></script>
+  <script>
+    const form = document.getElementById('save-bookmark-form');
+    const listEl = document.getElementById('bm-list');
+    const feedback = document.getElementById('bm-feedback');
+
+    function renderBookmarks() {
+      const items = getBookmarks();
+      listEl.innerHTML = '';
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No saved bookmarks yet. Add one above or from Complaints Guidance.';
+        listEl.appendChild(li);
+        return;
+      }
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        const info = document.createElement('div');
+        info.innerHTML = `<strong>${item.title}</strong>${item.note ? `<div style="font-size: 0.85rem; color: var(--ss-text-muted);">${item.note}</div>` : ''}`;
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn';
+        removeBtn.style.cssText = 'padding: 0.35rem 0.8rem; font-size: 0.85rem; background: var(--ss-surface-alt); color: var(--ss-danger);';
+        removeBtn.textContent = 'Remove';
+        removeBtn.addEventListener('click', () => {
+          toggleBookmark(item);
+          renderBookmarks();
+        });
+        li.appendChild(info);
+        li.appendChild(removeBtn);
+        listEl.appendChild(li);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('bm-title').value.trim();
+      const note = document.getElementById('bm-note').value.trim();
+      if (!title) return;
+      toggleBookmark({ id: 'custom-' + Date.now(), title, note });
+      form.reset();
+      feedback.textContent = `Saved "${title}" to your bookmarks!`;
+      renderBookmarks();
+    });
+
+    renderBookmarks();
+  </script>
+</body>
+</html>
