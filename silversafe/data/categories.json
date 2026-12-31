@@ -1,0 +1,44 @@
+[
+  {
+    "id": "emergency",
+    "name": "Emergency & Helplines",
+    "description": "One-tap access to 112, 108, 100, 101, 14567, and trusted family contacts.",
+    "page": "emergency-contacts.html",
+    "tag": "Urgent"
+  },
+  {
+    "id": "senior-care",
+    "name": "Senior Care & Daily Check-In",
+    "description": "Morning check-ins, medication reminders, and everyday safety tools.",
+    "page": "home.html",
+    "tag": "Daily"
+  },
+  {
+    "id": "legal",
+    "name": "Indian Legal Information",
+    "description": "Senior Citizens Act 2007, DPDP privacy principles, and key disclaimers.",
+    "page": "legal.html",
+    "tag": "Legal"
+  },
+  {
+    "id": "rights",
+    "name": "Basic Legal Rights",
+    "description": "Fundamental Rights, Free Legal Aid (NALSA), RTI Act, and consumer protection.",
+    "page": "rights.html",
+    "tag": "Legal"
+  },
+  {
+    "id": "women-safety",
+    "name": "Women Safety",
+    "description": "24/7 helplines (181, 1091), NCW support, travel tips, and legal protections.",
+    "page": "women-safety.html",
+    "tag": "Safety"
+  },
+  {
+    "id": "cyber-security",
+    "name": "Cybersecurity Awareness",
+    "description": "Protect against OTP/KYC scams, phishing links, and report via 1930.",
+    "page": "cyber-security.html",
+    "tag": "Digital"
+  }
+]
