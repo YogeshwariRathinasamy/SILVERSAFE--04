@@ -1,0 +1,137 @@
+/* SilverSafe Main Dashboard Styles */
+.dash-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.dash-sidebar {
+  background: var(--ss-primary-dark);
+  color: #ffffff;
+  padding: 1.5rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.dash-sidebar-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dash-sidebar-nav a {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--ss-radius-sm);
+  font-weight: 500;
+  transition: background var(--ss-transition), color var(--ss-transition);
+}
+
+.dash-sidebar-nav a:hover,
+.dash-sidebar-nav a.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.dash-content {
+  padding: 1.75rem 2rem 3rem;
+  background: var(--ss-bg);
+}
+
+.dash-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.dash-topbar h1 {
+  font-size: 1.75rem;
+  color: var(--ss-primary-dark);
+}
+
+.dash-topbar p {
+  color: var(--ss-text-muted);
+  font-size: 0.95rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.stat-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-md);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--ss-shadow-sm);
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  color: var(--ss-text-muted);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--ss-primary-dark);
+  margin-top: 0.25rem;
+}
+
+.stat-value.ok {
+  color: var(--ss-success);
+}
+
+.dash-panels {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.35rem;
+}
+
+.activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.activity-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ss-border);
+  font-size: 0.95rem;
+}
+
+.activity-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity-time {
+  color: var(--ss-text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .dash-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-panels {
+    grid-template-columns: 1fr;
+  }
+}
