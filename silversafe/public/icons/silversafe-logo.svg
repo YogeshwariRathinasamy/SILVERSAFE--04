@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SilverSafe Logo">
+  <defs>
+    <linearGradient id="ssShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#205295" />
+      <stop offset="55%" stop-color="#00a896" />
+      <stop offset="100%" stop-color="#02c39a" />
+    </linearGradient>
+    <linearGradient id="ssSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#dbe4ee" />
+    </linearGradient>
+  </defs>
+  <!-- Shield base -->
+  <path
+    d="M32 4L8 14v16c0 15.2 10.2 28.4 24 32 13.8-3.6 24-16.8 24-32V14L32 4z"
+    fill="url(#ssShield)"
+    stroke="#e2e8f0"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Inner silver care cross -->
+  <path
+    d="M28 19h8v9h9v8h-9v9h-8v-9h-9v-8h9v-9z"
+    fill="url(#ssSilver)"
+  />
+</svg>
