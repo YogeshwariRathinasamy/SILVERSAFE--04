@@ -1,0 +1,80 @@
+/* SilverSafe Design System - Accessible & Senior-Friendly Theme */
+:root {
+  /* Brand Palette */
+  --ss-primary: #144272;
+  --ss-primary-light: #205295;
+  --ss-primary-dark: #0a2647;
+  --ss-accent: #00a896;
+  --ss-accent-light: #02c39a;
+  --ss-danger: #d62828;
+  --ss-danger-hover: #b71c1c;
+  --ss-warning: #f77f00;
+  --ss-success: #2a9d8f;
+
+  /* Neutrals */
+  --ss-bg: #f3f6fb;
+  --ss-surface: #ffffff;
+  --ss-surface-alt: #e9eff7;
+  --ss-text: #1b263b;
+  --ss-text-muted: #51627a;
+  --ss-border: #d4deec;
+
+  /* Typography */
+  --ss-font: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --ss-font-size-base: 17px;
+  --ss-line-height: 1.6;
+
+  /* Shape & Depth */
+  --ss-radius-sm: 10px;
+  --ss-radius-md: 16px;
+  --ss-radius-lg: 24px;
+  --ss-radius-pill: 9999px;
+  --ss-shadow-sm: 0 2px 8px rgba(10, 38, 71, 0.06);
+  --ss-shadow-md: 0 8px 24px rgba(10, 38, 71, 0.1);
+  --ss-shadow-lg: 0 16px 40px rgba(10, 38, 71, 0.14);
+
+  /* Layout */
+  --ss-max-width: 1120px;
+  --ss-transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--ss-font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--ss-font);
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  line-height: var(--ss-line-height);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--ss-primary-light);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ss-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--ss-max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
