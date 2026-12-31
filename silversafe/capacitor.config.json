@@ -1,0 +1,9 @@
+{
+  "appId": "com.silversafe.app",
+  "appName": "SilverSafe",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
