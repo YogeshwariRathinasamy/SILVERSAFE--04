@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaints Guidance &amp; Bookmarks — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../public/icons/silversafe-logo.svg" alt="SilverSafe logo" class="brand-logo" />
+        <span>SilverSafe</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="complaints.html">Complaints</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 820px;">
+      <div class="section-header" style="text-align: left;">
+        <h2>Complaints Guidance &amp; Saved Bookmarks</h2>
+        <p>Step-by-step guidance on where and how to file complaints in India. Bookmark guides for quick access.</p>
+      </div>
+
+      <article class="feature-card" style="margin-bottom: 1.25rem;">
+        <h3>1. Police Complaint / Zero FIR</h3>
+        <p>Visit the nearest police station or dial <strong>112</strong> / <strong>100</strong>. A Zero FIR can be filed at any police station regardless of where the incident occurred.</p>
+        <p style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-primary bookmark-btn" data-id="police-fir" data-title="Police Complaint / Zero FIR">Save Bookmark</button>
+        </p>
+      </article>
+
+      <article class="feature-card" style="margin-bottom: 1.25rem;">
+        <h3>2. Cyber Crime &amp; Financial Fraud</h3>
+        <p>Call <strong>1930</strong> immediately after any online fraud or scam, and file a detailed report at <strong>cybercrime.gov.in</strong> with screenshots and transaction IDs.</p>
+        <p style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-primary bookmark-btn" data-id="cyber-complaint" data-title="Cyber Crime & Financial Fraud">Save Bookmark</button>
+        </p>
+      </article>
+
+      <article class="feature-card" style="margin-bottom: 1.25rem;">
+        <h3>3. Senior Citizen Maintenance &amp; Welfare</h3>
+        <p>Call the National Elder Line at <strong>14567</strong> or approach the local Maintenance Tribunal under the Senior Citizens Act, 2007.</p>
+        <p style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-primary bookmark-btn" data-id="senior-tribunal" data-title="Senior Citizen Maintenance & Welfare">Save Bookmark</button>
+        </p>
+      </article>
+
+      <article class="feature-card" style="margin-bottom: 1.25rem;">
+        <h3>4. Consumer Grievance</h3>
+        <p>Call the National Consumer Helpline at <strong>1915</strong> or submit a complaint online with bills and proof of purchase.</p>
+        <p style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-primary bookmark-btn" data-id="consumer-help" data-title="Consumer Grievance (1915)">Save Bookmark</button>
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <h3>Saved Bookmarks</h3>
+        <p id="bookmarks-summary" style="color: var(--ss-text-muted);">No bookmarks saved yet.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 SilverSafe &mdash; <a href="../../index.html" style="color: #ffffff; text-decoration: underline;">Back to Home</a></p>
+  </footer>
+
+  <script src="../utils/bookmarks.js"></script>
+  <script>
+    const buttons = document.querySelectorAll('.bookmark-btn');
+    const summary = document.getElementById('bookmarks-summary');
+
+    function syncUI() {
+      buttons.forEach((btn) => {
+        const saved = isBookmarked(btn.dataset.id);
+        btn.textContent = saved ? 'Bookmarked' : 'Save Bookmark';
+      });
+      const list = getBookmarks();
+      summary.textContent = list.length
+        ? 'Saved: ' + list.map((b) => b.title).join(', ')
+        : 'No bookmarks saved yet.';
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toggleBookmark({ id: btn.dataset.id, title: btn.dataset.title });
+        syncUI();
+      });
+    });
+
+    syncUI();
+  </script>
+</body>
+</html>
