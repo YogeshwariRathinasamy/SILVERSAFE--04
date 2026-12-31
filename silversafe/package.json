@@ -1,0 +1,13 @@
+{
+  "name": "silversafe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SilverSafe - Senior safety, health monitoring, and emergency assistance web app",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": ["silversafe", "safety", "eldercare", "emergency", "health"],
+  "author": "YogeshwariRathinasamy",
+  "license": "MIT"
+}
