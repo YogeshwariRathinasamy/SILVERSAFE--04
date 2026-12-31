@@ -1,0 +1,117 @@
+/* SilverSafe Welcome Page Styles */
+.welcome-body {
+  background: linear-gradient(155deg, var(--ss-primary-dark) 0%, var(--ss-primary) 50%, var(--ss-accent) 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.welcome-shell {
+  width: 100%;
+  max-width: 680px;
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--ss-text);
+  border-radius: var(--ss-radius-lg);
+  box-shadow: var(--ss-shadow-lg);
+  padding: 2.75rem 2.25rem;
+  text-align: center;
+}
+
+.welcome-logo {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1rem;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(10, 38, 71, 0.18));
+}
+
+.welcome-eyebrow {
+  display: inline-block;
+  background: var(--ss-surface-alt);
+  color: var(--ss-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.4px;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--ss-radius-pill);
+  margin-bottom: 1rem;
+}
+
+.welcome-shell h1 {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  color: var(--ss-primary-dark);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+}
+
+.welcome-subtitle {
+  color: var(--ss-text-muted);
+  font-size: 1.08rem;
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+
+.welcome-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.highlight-item {
+  background: var(--ss-bg);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-md);
+  padding: 1rem 0.75rem;
+}
+
+.highlight-item strong {
+  display: block;
+  color: var(--ss-primary-dark);
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.highlight-item span {
+  display: block;
+  color: var(--ss-text-muted);
+  font-size: 0.85rem;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.btn-dark-outline {
+  background: transparent;
+  color: var(--ss-primary);
+  border: 2px solid var(--ss-primary);
+}
+
+.btn-dark-outline:hover {
+  background: var(--ss-surface-alt);
+}
+
+.welcome-note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .welcome-shell {
+    padding: 2rem 1.4rem;
+  }
+
+  .welcome-highlights {
+    grid-template-columns: 1fr;
+  }
+}
