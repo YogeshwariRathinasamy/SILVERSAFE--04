@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/auth.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-card" role="main">
+    <div class="auth-header">
+      <img
+        src="../../public/icons/silversafe-logo.svg"
+        alt="SilverSafe logo"
+        class="auth-logo"
+      />
+      <h1>Create Your Account</h1>
+      <p>Join SilverSafe to stay connected and protected every day.</p>
+    </div>
+
+    <div class="role-toggle" role="group" aria-label="Account role">
+      <button type="button" class="role-btn active" data-role="Senior">Senior</button>
+      <button type="button" class="role-btn" data-role="Caregiver">Caregiver</button>
+    </div>
+
+    <form id="signup-form" novalidate>
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          class="form-control"
+          placeholder="e.g. Lakshmi Narayanan"
+          required
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email or Phone Number</label>
+        <input
+          type="text"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="e.g. name@example.com"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Create a password (min 6 characters)"
+          minlength="6"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          class="form-control"
+          placeholder="Re-enter your password"
+          minlength="6"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-submit">Create Account</button>
+    </form>
+
+    <div id="signup-feedback" class="auth-feedback" role="status" aria-live="polite"></div>
+
+    <div class="auth-footer-links">
+      <p>Already have an account? <a href="login.html">Sign In</a></p>
+      <p><a href="welcome.html">&larr; Back to Welcome</a></p>
+    </div>
+  </main>
+
+  <script>
+    const roleButtons = document.querySelectorAll('.role-btn');
+    let selectedRole = 'Senior';
+
+    roleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        roleButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedRole = btn.dataset.role;
+      });
+    });
+
+    const form = document.getElementById('signup-form');
+    const feedback = document.getElementById('signup-feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      const cpw = document.getElementById('confirmPassword').value;
+
+      if (!name || !email || !pw || !cpw) {
+        feedback.textContent = 'Please fill in all fields to register.';
+        feedback.classList.add('show');
+        return;
+      }
+      if (pw.length < 6) {
+        feedback.textContent = 'Password must be at least 6 characters long.';
+        feedback.classList.add('show');
+        return;
+      }
+      if (pw !== cpw) {
+        feedback.textContent = 'Passwords do not match. Please try again.';
+        feedback.classList.add('show');
+        return;
+      }
+
+      feedback.textContent = `Welcome, ${name}! Your ${selectedRole} account is ready. Redirecting to login...`;
+      feedback.classList.add('show');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
