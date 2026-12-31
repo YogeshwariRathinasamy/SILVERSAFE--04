@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback — SilverSafe</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/icons/favicon.svg" />
+  <link rel="stylesheet" href="../styles/theme.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/auth.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="../../index.html" class="brand">
+        <img src="../../public/icons/silversafe-logo.svg" alt="SilverSafe logo" class="brand-logo" />
+        <span>SilverSafe</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 620px;">
+      <article class="dash-card" style="background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: var(--ss-radius-lg); padding: 2rem; box-shadow: var(--ss-shadow-md);">
+        <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
+          <h2>Share Your Feedback</h2>
+          <p>Help us make SilverSafe clearer, safer, and easier for everyone.</p>
+        </div>
+
+        <form id="feedback-form" novalidate>
+          <div class="form-group">
+            <label for="fb-name">Your Name</label>
+            <input type="text" id="fb-name" class="form-control" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fb-topic">Category</label>
+            <select id="fb-topic" class="form-control">
+              <option value="General">General Feedback</option>
+              <option value="Safety Info">Safety &amp; Legal Info</option>
+              <option value="Design">Design &amp; Accessibility</option>
+              <option value="Suggestion">Feature Suggestion</option>
+              <option value="Bug">Report an Issue</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fb-rating">Rating</label>
+            <select id="fb-rating" class="form-control">
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Good</option>
+              <option value="3">3 - Okay</option>
+              <option value="2">2 - Needs Improvement</option>
+              <option value="1">1 - Poor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fb-message">Your Message</label>
+            <textarea id="fb-message" class="form-control" rows="4" placeholder="Tell us what you think..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit">Submit Feedback</button>
+        </form>
+
+        <div id="fb-status" class="auth-feedback" role="status" aria-live="polite"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 SilverSafe &mdash; <a href="../../index.html" style="color: #ffffff; text-decoration: underline;">Back to Home</a></p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const statusEl = document.getElementById('fb-status');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fb-name').value.trim();
+      const topic = document.getElementById('fb-topic').value;
+      const rating = document.getElementById('fb-rating').value;
+      const message = document.getElementById('fb-message').value.trim();
+
+      if (!name || !message) {
+        statusEl.textContent = 'Please enter your name and feedback message.';
+        statusEl.classList.add('show');
+        return;
+      }
+
+      try {
+        const prev = JSON.parse(localStorage.getItem('silversafe_feedback')) || [];
+        prev.push({ name, topic, rating, message, createdAt: new Date().toISOString() });
+        localStorage.setItem('silversafe_feedback', JSON.stringify(prev));
+      } catch {
+        // Ignore storage errors
+      }
+
+      form.reset();
+      statusEl.textContent = `Thank you, ${name}! Your ${rating}/5 feedback has been saved.`;
+      statusEl.classList.add('show');
+    });
+  </script>
+</body>
+</html>
