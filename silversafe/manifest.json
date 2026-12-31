@@ -1,0 +1,18 @@
+{
+  "name": "SilverSafe — Senior Safety & Care",
+  "short_name": "SilverSafe",
+  "description": "Senior safety, daily check-ins, legal rights, women safety, cyber awareness, and emergency helplines for India.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#144272",
+  "icons": [
+    {
+      "src": "public/icons/silversafe-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
